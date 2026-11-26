@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Compresor y Recorte Cuadrado - EL WEY PICA POLLO</title>
+    <title>Compresor y Recorte Cuadrado</title>
     <style>
         :root {
-            --bg: #cbd5e1;
-            --card: #f8fafc;
-            --primary: #b91c1c;
-            --primary-dark: #991b1b;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
             --accent: #f59e0b;
-            --success: #15803d;
-            --info: #1d4ed8;
-            --text: #0f172a;
-            --muted: #475569;
-            --border: #cbd5e1;
+            --success: #16a34a;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
             --radius: 14px;
         }
 
@@ -40,26 +39,26 @@
         }
 
         .header {
-            background: #18181b;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             color: #ffffff;
-            padding: 16px 20px;
+            padding: 20px;
             border-radius: var(--radius);
-            border-bottom: 4px solid var(--accent);
+            border: 2px solid var(--border);
             text-align: center;
             margin-bottom: 16px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
         }
 
         .header h1 {
-            font-size: 1.25rem;
+            font-size: 1.4rem;
             font-weight: 900;
             color: #fde047;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .header p {
-            font-size: 0.8rem;
-            color: #cbd5e1;
+            font-size: 0.85rem;
+            color: var(--muted);
             font-weight: 700;
         }
 
@@ -67,59 +66,58 @@
             background: var(--card);
             border: 1.5px solid var(--border);
             border-radius: var(--radius);
-            padding: 18px;
+            padding: 20px;
             margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
         .dropzone {
-            border: 2.5px dashed #94a3b8;
+            border: 2.5px dashed var(--muted);
             border-radius: 12px;
-            padding: 28px 16px;
+            padding: 36px 20px;
             text-align: center;
-            background: #ffffff;
+            background: rgba(15, 23, 42, 0.6);
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .dropzone:hover {
             border-color: var(--primary);
-            background: #fef2f2;
+            background: rgba(37, 99, 235, 0.1);
         }
 
         .dropzone p {
-            font-size: 0.92rem;
+            font-size: 1rem;
             font-weight: 900;
-            color: #334155;
-            margin-top: 8px;
+            color: #f8fafc;
+            margin-top: 10px;
         }
 
         .btn {
-            height: 44px;
-            padding: 0 16px;
+            height: 46px;
+            padding: 0 18px;
             border-radius: 10px;
             border: none;
             background: var(--primary);
             color: #ffffff;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 900;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
         }
 
         .btn-green {
             background: var(--success);
-            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
         }
 
-        /* Estilos del Recortador Interactivo */
         .crop-workspace {
-            display: none;
-            grid-template-columns: 1fr 300px;
+            display: grid;
+            grid-template-columns: 1fr 310px;
             gap: 16px;
             align-items: start;
         }
@@ -133,13 +131,14 @@
         .canvas-container {
             position: relative;
             width: 100%;
-            background: #0f172a;
+            background: #020617;
             border-radius: 10px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 340px;
+            min-height: 350px;
+            border: 2px solid var(--border);
             touch-action: none;
         }
 
@@ -155,54 +154,55 @@
         }
 
         .crop-controls {
-            background: #ffffff;
+            background: #0f172a;
             border: 1.5px solid var(--border);
             border-radius: 10px;
-            padding: 14px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .control-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .control-group label {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 900;
-            color: #334155;
+            color: var(--muted);
             text-transform: uppercase;
         }
 
         .control-group input[type="range"] {
             width: 100%;
             accent-color: var(--primary);
+            height: 6px;
         }
 
         .preview-box {
             text-align: center;
-            background: #f1f5f9;
+            background: #020617;
             border: 2px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
+            border-radius: 10px;
+            padding: 12px;
         }
 
         .preview-box img {
-            width: 120px;
-            height: 120px;
+            width: 130px;
+            height: 130px;
             object-fit: cover;
-            border-radius: 6px;
-            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
 
         .file-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            max-height: 400px;
+            gap: 10px;
+            max-height: 420px;
             overflow-y: auto;
         }
 
@@ -210,41 +210,42 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #ffffff;
+            background: #0f172a;
             border: 1.5px solid var(--border);
             border-radius: 10px;
-            padding: 10px 12px;
+            padding: 10px 14px;
             gap: 10px;
         }
 
         .file-info {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             min-width: 0;
         }
 
         .file-thumb {
-            width: 48px;
-            height: 48px;
-            border-radius: 6px;
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
             object-fit: cover;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border);
             flex-shrink: 0;
         }
 
         .file-name {
-            font-size: 0.84rem;
+            font-size: 0.88rem;
             font-weight: 900;
+            color: #f8fafc;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .file-size {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 800;
-            color: var(--success);
+            color: #4ade80;
         }
 
         #toast {
@@ -263,7 +264,7 @@
             opacity: 0;
             pointer-events: none;
             transition: all 0.2s ease;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
         #toast.show {
@@ -276,21 +277,21 @@
 
 <div class="container">
     <header class="header">
-        <h1>🍗 EL WEY PICA POLLO</h1>
-        <p>Compresor Inteligente y Recortador Cuadrado (1:1) para POS</p>
+        <h1>✂️ COMPRESOR Y RECORTE CUADRADO</h1>
+        <p>Herramienta 100% Independiente para Recortar y Optimizar Imágenes (1:1)</p>
     </header>
 
     <div class="card">
         <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
-            <span style="font-size:2.5rem;">📁</span>
-            <p>Toca aquí o arrastra tus imágenes horizontales/verticales</p>
-            <span style="font-size:0.75rem;color:var(--muted);font-weight:800;">(Recorte cuadrado perfecto de 180x180 px y < 15 KB)</span>
+            <span style="font-size:3rem;">📁</span>
+            <p>Toca aquí o arrastra tus imágenes (horizontales o verticales)</p>
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:800;display:block;margin-top:4px;">Se convertirán en formato cuadrado perfecto (180x180 px y &lt; 15 KB)</span>
             <input type="file" id="file-input" accept="image/*" multiple style="display:none;">
         </div>
     </div>
 
     <div id="card-crop" class="card" style="display:none;">
-        <h3 style="font-size:0.95rem;font-weight:900;margin-bottom:10px;">✂️ Ajustar Encuadre (Zoom y Posición)</h3>
+        <h3 style="font-size:1rem;font-weight:900;margin-bottom:12px;color:#fde047;">🔍 Ajustar Encuadre (Arrastra para mover y usa el zoom)</h3>
         <div class="crop-workspace">
             <div class="canvas-container" id="canvas-wrap">
                 <canvas id="crop-canvas" width="320" height="320"></canvas>
@@ -301,17 +302,17 @@
                     <input type="range" id="zoom-range" min="100" max="300" value="100" step="1">
                 </div>
                 <div class="preview-box">
-                    <div style="font-size:0.68rem;font-weight:900;color:var(--muted);margin-bottom:4px;">VISTA PREVIA CUADRADA</div>
+                    <div style="font-size:0.7rem;font-weight:900;color:var(--muted);margin-bottom:6px;">VISTA PREVIA CUADRADA</div>
                     <img id="live-preview" alt="Preview">
                 </div>
-                <button type="button" class="btn btn-green" id="btn-save-crop">✓ Guardar y Procesar Imagen</button>
+                <button type="button" class="btn btn-green" id="btn-save-crop">✓ Guardar Imagen</button>
             </div>
         </div>
     </div>
 
     <div id="card-list" class="card" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-            <h3 style="font-size:0.95rem;font-weight:900;">📦 Imágenes Listas para el POS (<span id="total-count">0</span>)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="font-size:1rem;font-weight:900;">📦 Imágenes Listas para Descargar (<span id="total-count">0</span>)</h3>
             <button type="button" class="btn btn-green" id="btn-download-all">⬇️ Descargar Todas</button>
         </div>
         <div class="file-list" id="file-list-container"></div>
@@ -350,7 +351,7 @@
         if (queueFiles.length > 0 && currentQueueIdx === 0 && processedResults.length === 0) {
             loadQueueItem(0);
         } else {
-            toast('✓ Agregadas a la cola de procesamiento');
+            toast('✓ Agregadas a la cola');
         }
     });
 
@@ -391,7 +392,7 @@
         ctx.restore();
 
         ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 3;
         ctx.strokeRect(0, 0, canvas.width, canvas.height);
 
         updateLivePreview();
@@ -451,7 +452,7 @@
 
         finalCanvas.toBlob(function(blob) {
             var origName = queueFiles[currentQueueIdx].name.replace(/\.[^/.]+$/, "");
-            var fileName = origName + '_wey.jpg';
+            var fileName = origName + '_recortado.jpg';
             var fileSizeKb = (blob.size / 1024).toFixed(1) + ' KB';
 
             processedResults.push({
@@ -474,7 +475,7 @@
                     '<img src="' + item.url + '" class="file-thumb" alt="">' +
                     '<div style="min-width:0;">' +
                         '<div class="file-name">' + item.name + '</div>' +
-                        '<div class="file-size">' + item.size + ' (Ultra ligero para POS)</div>' +
+                        '<div class="file-size">' + item.size + ' (Comprimida)</div>' +
                     '</div>' +
                 '</div>' +
                 '<button type="button" class="btn btn-green" style="height:36px;font-size:0.75rem;padding:0 12px;" onclick="downloadSingle(' + idx + ')">⬇️ Descargar</button>' +
@@ -500,7 +501,7 @@
                 a.click();
             })(processedResults[i]);
         }
-        toast('✓ Descargando todas las imágenes');
+        toast('✓ Descargando todas');
     });
 </script>
 </body>
