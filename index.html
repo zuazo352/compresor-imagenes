@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Compresor y Recorte Cuadrado</title>
+    <title>Compresor y Recorte Cuadrado - POS</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -94,25 +94,30 @@
         }
 
         .btn {
-            height: 46px;
-            padding: 0 18px;
-            border-radius: 10px;
+            height: 42px;
+            padding: 0 14px;
+            border-radius: 9px;
             border: none;
             background: var(--primary);
             color: #ffffff;
-            font-size: 0.92rem;
+            font-size: 0.82rem;
             font-weight: 900;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
         }
 
         .btn-green {
             background: var(--success);
-            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn-purple {
+            background: #7c3aed;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
         }
 
         .crop-workspace {
@@ -215,6 +220,7 @@
             border-radius: 10px;
             padding: 10px 14px;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         .file-info {
@@ -278,20 +284,20 @@
 <div class="container">
     <header class="header">
         <h1>✂️ COMPRESOR Y RECORTE CUADRADO</h1>
-        <p>Herramienta 100% Independiente para Recortar y Optimizar Imágenes (1:1)</p>
+        <p>Optimización exacta (180x180 px, < 15 KB) para tu POS</p>
     </header>
 
     <div class="card">
         <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
             <span style="font-size:3rem;">📁</span>
-            <p>Toca aquí o arrastra tus imágenes (horizontales o verticales)</p>
-            <span style="font-size:0.78rem;color:var(--muted);font-weight:800;display:block;margin-top:4px;">Se convertirán en formato cuadrado perfecto (180x180 px y &lt; 15 KB)</span>
+            <p>Toca aquí o arrastra tus imágenes</p>
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:800;display:block;margin-top:4px;">Formato cuadrado perfecto y ultraligero para Firebase</span>
             <input type="file" id="file-input" accept="image/*" multiple style="display:none;">
         </div>
     </div>
 
     <div id="card-crop" class="card" style="display:none;">
-        <h3 style="font-size:1rem;font-weight:900;margin-bottom:12px;color:#fde047;">🔍 Ajustar Encuadre (Arrastra para mover y usa el zoom)</h3>
+        <h3 style="font-size:1rem;font-weight:900;margin-bottom:12px;color:#fde047;">🔍 Ajustar Encuadre (Arrastra y usa el zoom)</h3>
         <div class="crop-workspace">
             <div class="canvas-container" id="canvas-wrap">
                 <canvas id="crop-canvas" width="320" height="320"></canvas>
@@ -302,7 +308,7 @@
                     <input type="range" id="zoom-range" min="100" max="300" value="100" step="1">
                 </div>
                 <div class="preview-box">
-                    <div style="font-size:0.7rem;font-weight:900;color:var(--muted);margin-bottom:6px;">VISTA PREVIA CUADRADA</div>
+                    <div style="font-size:0.7rem;font-weight:900;color:var(--muted);margin-bottom:6px;">VISTA PREVIA (180x180 px)</div>
                     <img id="live-preview" alt="Preview">
                 </div>
                 <button type="button" class="btn btn-green" id="btn-save-crop">✓ Guardar Imagen</button>
@@ -312,7 +318,7 @@
 
     <div id="card-list" class="card" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-            <h3 style="font-size:1rem;font-weight:900;">📦 Imágenes Listas para Descargar (<span id="total-count">0</span>)</h3>
+            <h3 style="font-size:1rem;font-weight:900;">📦 Imágenes Procesadas (<span id="total-count">0</span>)</h3>
             <button type="button" class="btn btn-green" id="btn-download-all">⬇️ Descargar Todas</button>
         </div>
         <div class="file-list" id="file-list-container"></div>
@@ -451,18 +457,24 @@
         fCtx.drawImage(canvas, 0, 0, canvas.width, canvas.height, 0, 0, 180, 180);
 
         finalCanvas.toBlob(function(blob) {
-            var origName = queueFiles[currentQueueIdx].name.replace(/\.[^/.]+$/, "");
-            var fileName = origName + '_recortado.jpg';
-            var fileSizeKb = (blob.size / 1024).toFixed(1) + ' KB';
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var base64Data = e.target.result;
+                var origName = queueFiles[currentQueueIdx].name.replace(/\.[^/.]+$/, "");
+                var fileName = origName + '_180px.jpg';
+                var fileSizeKb = (blob.size / 1024).toFixed(1) + ' KB';
 
-            processedResults.push({
-                name: fileName,
-                size: fileSizeKb,
-                blob: blob,
-                url: URL.createObjectURL(blob)
-            });
+                processedResults.push({
+                    name: fileName,
+                    size: fileSizeKb,
+                    blob: blob,
+                    url: URL.createObjectURL(blob),
+                    base64: base64Data
+                });
 
-            loadQueueItem(currentQueueIdx + 1);
+                loadQueueItem(currentQueueIdx + 1);
+            };
+            reader.readAsDataURL(blob);
         }, 'image/jpeg', 0.82);
     });
 
@@ -475,10 +487,13 @@
                     '<img src="' + item.url + '" class="file-thumb" alt="">' +
                     '<div style="min-width:0;">' +
                         '<div class="file-name">' + item.name + '</div>' +
-                        '<div class="file-size">' + item.size + ' (Comprimida)</div>' +
+                        '<div class="file-size">' + item.size + ' (180x180 px)</div>' +
                     '</div>' +
                 '</div>' +
-                '<button type="button" class="btn btn-green" style="height:36px;font-size:0.75rem;padding:0 12px;" onclick="downloadSingle(' + idx + ')">⬇️ Descargar</button>' +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                    '<button type="button" class="btn btn-purple" style="height:34px;font-size:0.72rem;padding:0 10px;" onclick="copyBase64(' + idx + ')">📋 Copiar Base64</button>' +
+                    '<button type="button" class="btn btn-green" style="height:34px;font-size:0.72rem;padding:0 10px;" onclick="downloadSingle(' + idx + ')">⬇️ Descargar</button>' +
+                '</div>' +
             '</div>';
         }).join('');
     }
@@ -489,6 +504,15 @@
         a.href = item.url;
         a.download = item.name;
         a.click();
+    };
+
+    window.copyBase64 = function(idx) {
+        var item = processedResults[idx];
+        navigator.clipboard.writeText(item.base64).then(function() {
+            toast('✓ ¡Código Base64 copiado al portapapeles!');
+        }).catch(function() {
+            prompt('Copia este código para tu POS:', item.base64);
+        });
     };
 
     document.getElementById('btn-download-all').addEventListener('click', function() {
